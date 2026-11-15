@@ -23,7 +23,7 @@ import sys
 from math import gcd
 
 import numpy as np
-import soundfile as sf
+from scipy.io import wavfile
 from scipy.signal import butter, correlate, resample_poly, sosfiltfilt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -37,8 +37,22 @@ ACTIVE_DB = 30.0        # a frame is "dialogue-active" when the stem is within 3
 CLIP_FRAC = 0.99        # samples within 1 % of the recording's peak are counted as at the ceiling
 
 
+def read_wav(path):
+    """Read a WAV as float samples in [-1, 1], shape (n, channels), plus its rate (scipy only, no extra packages)."""
+    s, x = wavfile.read(path)
+    if x.ndim == 1:
+        x = x[:, None]
+    if x.dtype.kind == "i":
+        x = x.astype(np.float64) / float(np.iinfo(x.dtype).max + 1)
+    elif x.dtype.kind == "u":
+        x = (x.astype(np.float64) - 128.0) / 128.0
+    else:
+        x = x.astype(np.float64)
+    return x, s
+
+
 def load_mono(path, fs=FS, cal=True):
-    x, s = sf.read(path, always_2d=True)
+    x, s = read_wav(path)
     x = x.mean(axis=1)
     if s != fs:
         g = gcd(int(s), fs)
@@ -144,7 +158,7 @@ def main():
         sys.exit(__doc__)
     hp = float(opt.get("hp", 200))
     dlg, mix = load_mono(args[0], cal=False), load_mono(args[1], cal=False)
-    raw_mic, _ = sf.read(args[2], always_2d=True)
+    raw_mic, _ = read_wav(args[2])
     mic = load_mono(args[2])
     try:
         r = analyse(dlg, mix, mic, FS, hp)
@@ -194,9 +208,13 @@ def main():
     print("\n".join(lines))
     out = opt.get("out", "realscene-report.png")
     if out.lower() != "none":
-        import matplotlib
-        matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
+        try:
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+        except ImportError:
+            print("Chart skipped: matplotlib is not installed (use --out=none to silence this).")
+            return
         fig, ax = plt.subplots(2, 1, figsize=(12, 6.4), sharex=True)
         ax[0].plot(t, r["mix_hp"]["src"], label=f"source: mix speech band vs total above {hp:g} Hz", alpha=.8)
         ax[0].plot(t, r["mix_hp"]["room"], label="room (as heard)", alpha=.8)
