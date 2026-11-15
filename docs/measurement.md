@@ -75,6 +75,14 @@ early-stopped recording (they place the file by the sync chirps). Each folder ha
 comparison and an image-source label per surface) are built and checked against simulated or existing recordings; see their
 READMEs. The reflection comparison's repeat-run noise is about +-3 dB per time slice.
 
+## Real-scene test (2026-11-15)
+
+`tools/realscenetest/` compares the speech band's balance against the rest of the sound for a real film scene, as authored and as
+recorded at the seat (microphone calibration applied). It tells bass the room adds apart from other causes of a dip in loud passages.
+It cannot detect a loss that affects only the dialogue: its self-check turns the source's dialogue down 12 dB in the loud passages and
+the readings move by 1 dB or less on the author's scene. On that scene about 5 dB of the dip in loud passages was bass; above 200 Hz the
+balance held. See its README for the numbers and limits.
+
 ## Things that bit us
 
 - REW sweeps were recorded with no timing reference on a separate capture device: do not read absolute arrival times from them.

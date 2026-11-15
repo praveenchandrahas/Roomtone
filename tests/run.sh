@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 export ROOMTONE_LAYOUT=/nonexistent/layout.yml   # tests never read the real layout file; the ones that need a layout set their own
 python3 test_drift.py
 python3 test_miccal.py
+python3 test_realscene.py
 python3 test_layout_golden.py
 python3 test_layout_sim.py
 python3 test_layout_sync.py

@@ -118,6 +118,7 @@ If you try it in your own room, a report of what worked and what broke is the mo
 | `tools/subtest/` | how low the sub goes and where it rattles (tones, sweeps, a rattle detector) |
 | `tools/dialoguetest/` | how well speech comes through (a STIPA-style estimate, not a certified STI) |
 | `tools/reflecttest/` | are the first-reflection panels working (early-reflection analysis, before and after) |
+| `tools/realscenetest/` | where does a dip in a real film scene come from: bass the room adds, or something else (with a self-check of what the scene can show) |
 | `tools/bartest/` | the same tests as a 5.1 set for a soundbar, plus a pan ring, to compare against the rig |
 | `tools/analyze-delaytest.py`, `scripts/make-delaytest.py`, `scripts/make-bedtest.py` | the delay-alignment test signals and analyser |
 | `scripts/rec.sh`, `scripts/tone-test.sh` | recording (mic gain) and a tone helper |

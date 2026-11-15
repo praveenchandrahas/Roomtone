@@ -101,6 +101,7 @@ Every preset except the author's own 5.1.2 starts with zero delays, zero trims a
 | `tools/subtest/` | how low the sub goes and where it rattles (tones, sweeps, a rattle detector) |
 | `tools/dialoguetest/` | how well speech comes through (a STIPA-style estimate, not a certified STI) |
 | `tools/reflecttest/` | are the first-reflection panels working (early-reflection analysis, before and after) |
+| `tools/realscenetest/` | where does a dip in a real film scene come from: bass the room adds, or something else (with a self-check of what the scene can show) |
 | `tools/bartest/` | the same tests as a 5.1 set for a soundbar, plus a pan ring, to compare against the rig |
 | `tools/drifttest/` | does a second subwoofer (another clock) stay in phase with the first? Measures the delay between two playback paths over time (ppm drift, jitter, steps) |
 | `tools/miccal.py` | removes the measurement microphone's response from every recording the analysers read |
