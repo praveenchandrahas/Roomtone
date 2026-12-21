@@ -28,7 +28,7 @@ This gives the `autocal` and `autocal-web` commands (the project is not on PyPI)
 
 ## What was checked before this release
 
-Written with an AI assistant; checked against simulated rooms and REW exports; used and checked by the author in his own room (one room, one author). No external or second-person validation yet. The packages are unsigned. CI installs and removes them in a clean Ubuntu 24.04 container; the packaging itself has not been run on the author's own rig.
+Written with an AI assistant; checked against simulated rooms and REW exports; used and checked by the author in his own room (one room, one author). No external or second-person validation yet. The packages are unsigned. CI installs and removes them in a clean Ubuntu 24.04 container; the author has installed the packages on the rig laptop (owner's report, 2026-12-21; which packages and versions were not recorded), but nobody has tried them on another machine.
 
 ## Adapting it to your system
 
