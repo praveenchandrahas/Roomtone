@@ -91,7 +91,7 @@ except PF.RoomError:
 check("a room missing a channel is rejected", ok)
 se = PF.find_set_eq()
 if se:
-    r = subprocess.run([sys.executable, se, "--dump-room"], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, se, "--dump-room", "--no-room"], capture_output=True, text=True)   # --no-room: not the owner's live room.json
     check("embedded default room equals `set-eq.py --dump-room`", r.returncode == 0 and json.loads(r.stdout) == PF.DEFAULT_ROOM)
     fs = PF.set_eq_filter_sets()
     check("embedded drone2 set equals set-eq.py FILTER_SETS['drone2']", [tuple(a) for a in fs["drone2"]] == [tuple(a) for a in PF.BASE_SETS["drone2"]])
