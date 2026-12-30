@@ -25,7 +25,7 @@ microphone:
   device: null                # PipeWire source node name; null keeps autocal's own detection
 channels:
   - {name: FL,  role: bed,    port: 0, azimuth: -30,  elevation: 0,  bass: full}
-  - {name: RL,  role: height, port: 2, azimuth: -135, elevation: 50, bass: sub}
+  - {name: RL,  role: height, port: 2, azimuth: -37,  elevation: 55, bass: sub}
   # one line per speaker
 ```
 

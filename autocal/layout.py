@@ -76,7 +76,7 @@ def _presets():
     P["2.1"] = _preset("2.1", 6, [FL, FR, LFE], note="Two speakers and a sub on the LFE output (port 5 of a 6-channel interface).")
     P["5.1"] = _preset("5.1", 6, [FL, FR, FC, LFE, _ch("SL", "bed", 2, -110, 0), _ch("SR", "bed", 3, 110, 0)], note="Surrounds on the interface's rear pair (ports 2, 3).")
     P["5.1.2"] = _preset("5.1.2", 8, [FL, FR, FC, LFE, _ch("SL", "bed", 6, -100, 0), _ch("SR", "bed", 7, 100, 0),
-                                       _ch("RL", "height", 2, -135, 50, "sub"), _ch("RR", "height", 3, 135, 50, "sub")],
+                                       _ch("RL", "height", 2, -37, 55, "sub"), _ch("RR", "height", 3, 34, 48, "sub")],     # ahead of the seat, as measured (Omniphony's layout)
                          amp=True, room="author", device=AUTHOR_DEVICE,
                          note="The author's rig: Z906 for the five satellites and the sub (it does its own bass management), a USB 7.1 interface whose "
                               "RL/RR outputs feed the two ceiling speakers. Reproduces the behaviour from before layouts existed.")
