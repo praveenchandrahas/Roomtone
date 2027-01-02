@@ -7,7 +7,7 @@
 > **Part of the [Software Defined Home Theatre](https://github.com/praveenchandrahas/Software-Defined-Home-Theatre) project.** The main repository holds the documentation, build log, results and the installer checks; this is one of its parts. Sibling repositories: [linux-theater-dsp](https://github.com/praveenchandrahas/linux-theater-dsp) (router and CamillaDSP configs) · [mpv-object-audio](https://github.com/praveenchandrahas/mpv-object-audio) (player and Atmos wrapper) · [seekthumbs](https://github.com/praveenchandrahas/seekthumbs) (seek-bar thumbnails) · [mpv-shelf](https://github.com/praveenchandrahas/mpv-shelf) (film browser for mpv).
 > *Roomtone* (a film term for a location's own ambient sound) is this repository's name since 2026-10-26; it was `theater-measurement`, and GitHub redirects the old address.
 
-**Full docs:** https://praveenchandrahas.github.io/Roomtone/ — install, usage, speaker layouts, and the measurement method.
+**Documentation:** https://praveenchandrahas.github.io/Roomtone/ : the [user guide](https://praveenchandrahas.github.io/Roomtone/user/) (install, a first calibration, the control page, the test kits, troubleshooting, every command and setting) and the [developer guide](https://praveenchandrahas.github.io/Roomtone/dev/) (how it is built, theater-ctld's HTTP API, the file formats, testing, releases).
 
 **Roomtone is open tooling for measuring a Linux home theatre and calibrating it in a closed loop: it plays sweeps through your live audio chain, records them with a measurement microphone, works out what is wrong with each speaker, proposes corrections, and (only when you say so) applies them to CamillaDSP with a timed trial and a rollback.** The closest commercial analogue is the *workflow* of an Audyssey- or Dirac-style auto-calibrator, on a PC, in the open. It is not a clone of their filters; see [what it is not](#what-roomtone-is-not-yet) before comparing.
 
@@ -19,8 +19,8 @@ Releases are marked **pre-release** on the [releases page](https://github.com/pr
 
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS
-sudo apt install ./Roomtone_0.1.0_all.deb
-roomtone-setup --dry-run   # then: roomtone-setup install
+sudo apt install ./roomtone_0.1.0_all.deb
+roomtone-setup --dry-run install   # then: roomtone-setup install
 ```
 
 Depends on `linux-theater-dsp` (install that one first). To use only the calibration tool and web page without the system package: `pipx install git+https://github.com/praveenchandrahas/Roomtone` gives the `autocal` and `autocal-web` commands (not on PyPI).
@@ -36,7 +36,7 @@ Full install steps, what the package does and does not touch, and what was check
 | Analyse | Per-speaker arrival time, level, polarity, bass response and the heights' tone against the bed, with the microphone's calibration file applied | `autocal/`, `tools/` |
 | Propose | New delays and trims, polarity flips, a consensus parametric cut below 100 Hz towards a target (the author's deliberate bass hump, `drone2`), and a tone and level match for the height speakers. Boosts only with `--allow-boost`. Changes under 0.15 ms or 1 dB are ignored | `autocal/` |
 | Apply, safely | Backs up the live config, installs the change, starts a **timed trial** that reverts by itself unless you press **Keep it**; **Roll back** restores the backup | `autocal apply`, `gui/` |
-| Show | A local control page (127.0.0.1 only): a 3D view of the room (drag to turn it; 3D, Top and Side presets) with live per-speaker levels, what is playing, CamillaDSP load, and the autocal page with live progress, "move the microphone" prompts and graphs. The same panel is in mpv (press **C**) | `gui/`, `overlay/` |
+| Show | A local control page (127.0.0.1 only): a 3D view of the room (drag to turn it; 3D, Top and Side presets) with live per-speaker levels, what is playing, CamillaDSP load, and the autocal page with live progress, "move the microphone" prompts and graphs. The same panel is in mpv (press **c**) | `gui/`, `overlay/` |
 | Diagnose | Separate kits for the sub (how low it goes, where it rattles), dialogue (a STIPA-style estimate), early reflections, drift between two playback clocks, and a load and dropout logger for films | `tools/`, `scripts/resource-log` |
 
 ## Why this matters on Linux
@@ -126,7 +126,7 @@ If you try it in your own room, a report of what worked and what broke is the mo
 | `tools/miccal.py` | removes the measurement microphone's response from every recording the analysers read (see below) |
 | `autocal/` | **automated room calibration** (the Audyssey-style workflow, not its filters): measures every speaker through the current CamillaDSP profile and proposes delay, trim, polarity, bass-EQ and heights corrections, with a local web page and graphs. Never applies anything by itself. Developed against a simulated room, then run at the author's rig (five positions, applied, per the author's note of 2026-10-29). See `autocal/README.md` |
 | `gui/` | the local **status and control page** (`theater-ctld`, http://127.0.0.1:8765, this computer only): what is playing, profile, engine, CamillaDSP load, and switches for EQ, mode, flavours and engine. Moved here from linux-theater-dsp; it drives the router's `eq` command and never applies room corrections. See `gui/` and the section below |
-| `overlay/` | the same status and controls as an **mpv overlay**: press **C** in the player. Moved here from mpv-object-audio |
+| `overlay/` | the same status and controls as an **mpv overlay**: press **c** in the player. Moved here from mpv-object-audio |
 | `data/` | small REW exports and the microphone calibration file (`data/README.md`); large recordings are not committed |
 
 The figure-drawing scripts that turn these results into the project's graphs are in the [sdht](https://github.com/praveenchandrahas/Software-Defined-Home-Theatre) repository (`tools/make-*.py`), because they also use the router's filter
@@ -166,8 +166,8 @@ The three blocks map to this repository like this: the **measurement data path**
 <p align="center"><img src="docs/img/autocal-apply-dialog.png" alt="The apply confirmation: verdict, what changes, warnings, and the timed trial" width="880"></p>
 
 *Screenshots: the first is a real `autocal run --simulate` driven from the page (no sound played); the second uses a generated result from `autocal/web/mock.py`, so its numbers are made up.*
-- **Overlay:** `overlay/install-theater-status.sh --bindings` installs the mpv script and binds **C**. One panel: status first, then a row per setting showing its current value; Enter steps a row, risky changes ask first. Tests: `tests/test_theater_status.py` (mocked mpv, needs `pip install lupa`).
-- **Mic noise check:** `python3 -m autocal mic --spectrum` records 15 s (nothing is played) and prints the noise floor per octave band with its spread over time, and the strongest narrow tone, to tell a cycling compressor or fan from electrical hum before a calibration run.
+- **Overlay:** `overlay/install-theater-status.sh --bindings` installs the mpv script and binds **c**. One panel: status first, then a row per setting showing its current value; Enter steps a row, risky changes ask first. Tests: `tests/test_theater_status.py` (mocked mpv, needs `pip install lupa`).
+- **Mic noise check:** `python3 -m autocal mic --spectrum` records 20 s (`--seconds` to change; nothing is played) and prints the noise floor per octave band with its spread over time, and the strongest narrow tone, to tell a cycling compressor or fan from electrical hum before a calibration run.
 
 ## Load and dropouts during a film (`scripts/resource-log`)
 
